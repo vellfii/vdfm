@@ -1,0 +1,15 @@
+{
+  "vdfm.config.title": "VDFM Config",
+  "vdfm.config.settings": "Settings",
+  "vdfm.config.settings.tooltip": "Settings for VDFM",
+  "vdfm.config.style": "Style",
+  "vdfm.config.style.desc": "Visual changes",
+  "vdfm.config.useMinButtons": "Use Minimal Button Design",
+  "vdfm.config.useMinButtons.desc": "Whether to use a more simplified button texture for the messenger menu.",
+  "vdfm.config.hideMessages": "Hide Chat Messages",
+  "vdfm.config.hideMessages.desc": "Whether to hide messages from chat.",
+
+  "key.category.vdfm.vdfm": "VDFM Keybinds",
+  "key.vdfm.open_messenger": "Open Messenger"
+
+}

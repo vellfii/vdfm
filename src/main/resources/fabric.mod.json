@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "vdfm",
+	"version": "${version}",
+	"name": "vdfm",
+	"description": "Adds a messenger for the DiamondFire Minecraft server.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/vdfm/icon.png",
+	"environment": "*",
+	"accessWidener": "vdfm.accesswidener",
+	"entrypoints": {
+		"main": [
+          "vellfii.vdfm.VDFM"
+		],
+		"client": [
+			"vellfii.vdfm.client.VDFMClient"
+		],
+		"modmenu": [
+			"vellfii.vdfm.client.config.VDFMModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"vdfm.mixins.json",
+		{
+			"config": "vdfm.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
