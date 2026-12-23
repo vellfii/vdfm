@@ -39,6 +39,7 @@ public class VDFMClient implements ClientModInitializer {
 		addTickers(ScreenHandler.instance, MessageHandler.instance, VDFMCmds.instance);
 		addPacketListeners(MessageHandler.instance);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, VDFM.id("after_chat"), MessagePopup::extract);
+		Config.HANDLER.load();
 	}
 
 	public static void sendCommand(String command) {

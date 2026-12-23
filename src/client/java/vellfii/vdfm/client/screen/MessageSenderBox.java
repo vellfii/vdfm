@@ -1,5 +1,6 @@
 package vellfii.vdfm.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
@@ -20,7 +21,7 @@ public class MessageSenderBox extends EditBox {
     @Override
     public boolean keyPressed(KeyEvent event) {
         String msg = getValue().stripTrailing();
-        if (event.key() == 257 && !MessengerScreen.openPlayer.matches("") && !msg.matches("")) {
+        if (event.key() == InputConstants.KEY_RETURN && !MessengerScreen.openPlayer.matches("") && !msg.matches("")) {
             VDFMClient.sendCommand("msg " + MessengerScreen.openPlayer + " " + msg + "\u200C");
             setValue("");
             return true;

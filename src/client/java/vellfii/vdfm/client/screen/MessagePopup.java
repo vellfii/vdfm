@@ -15,6 +15,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.component.ResolvableProfile;
 import vellfii.vdfm.VDFM;
+import vellfii.vdfm.client.config.Config;
 
 public class MessagePopup {
     public static float x = 0;
@@ -28,6 +29,7 @@ public class MessagePopup {
 
     private static double lastRender = System.currentTimeMillis();
     public static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+        if (Config.HANDLER.instance().disabled()) return;
         float delta = (float) (System.currentTimeMillis() - lastRender) / 1000;
         float timeSinceLastNotif = (float) (System.currentTimeMillis() - lastNotif) / 1000;
         tX = Minecraft.getInstance().getWindow().getGuiScaledWidth();

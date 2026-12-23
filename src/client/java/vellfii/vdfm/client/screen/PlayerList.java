@@ -13,8 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import org.apache.logging.log4j.core.tools.picocli.CommandLine;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDL;
 import vellfii.vdfm.VDFM;
 import vellfii.vdfm.client.config.Config;
 
@@ -70,7 +69,7 @@ public class PlayerList extends ObjectSelectionList<PlayerList.Entry> {
             if (MessageHandler.instance.data.hasUnreads.getOrDefault(content.getString(), 0) > 0) {
                 icon = " ⏺";
             }
-            if (InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT)) {
+            if (InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)) {
                 icon = " ✘";
             }
             draw.append(Component.literal(icon).withColor(0xFFFF0000));
@@ -89,18 +88,17 @@ public class PlayerList extends ObjectSelectionList<PlayerList.Entry> {
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
             String player = content.getString();
             MessageData data = MessageHandler.instance.data;
-            Window window = Minecraft.getInstance().getWindow();
-            if (InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT)) {
+            if (InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)) {
                 data.playerOrder.remove(player);
                 data.pinnedOrder.remove(player);
                 Minecraft.getInstance().execute(MessengerScreen::updatePlayerList);
                 data.saveMessages();
             } else {
-                if (event.button() == 0) {
+                if (event.button() == 1) {
 
                     MessengerScreen.openPlayer = player;
                     Minecraft.getInstance().execute(MessengerScreen::updateMessages);
-                } else if (event.button() == 1) {
+                } else if (event.button() == 3) {
                     if (data.pinnedOrder.contains(player)) data.pinnedOrder.remove(player);
                     else data.pinnedOrder.addFirst(player);
                     data.playerOrder.remove(player);

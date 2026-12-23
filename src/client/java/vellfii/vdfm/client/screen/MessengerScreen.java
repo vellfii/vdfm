@@ -178,7 +178,10 @@ public class MessengerScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractRenderState(graphics, mouseX, mouseY, a);
-        MessageHandler.instance.data.hasUnreads.put(openPlayer, 0);
+        if (MessageHandler.instance.data.hasUnreads.getOrDefault(openPlayer, 0) > 0) {
+            MessageHandler.instance.data.hasUnreads.put(openPlayer, 0);
+            MessageHandler.instance.data.saveMessages();
+        }
         MutableComponent playerHead = Component.object(new PlayerSprite(ResolvableProfile.createUnresolved(openPlayer), true));
         Component header = playerHead.append(" " + openPlayer);
         if (openPlayer.matches("")) header = Component.empty();

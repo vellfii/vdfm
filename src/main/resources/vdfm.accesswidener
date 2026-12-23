@@ -6,5 +6,3 @@ accessible class net/minecraft/client/gui/components/AbstractSelectionList$Entry
 # Make a private field readable/writable from other classes
 accessible field net/minecraft/client/gui/components/AbstractScrollArea scrollbarSettings Lnet/minecraft/client/gui/components/AbstractScrollArea$ScrollbarSettings;
 
-accessible method net/minecraft/client/gui/components/AbstractSelectionList scrollBarX ()V
-extendable method net/minecraft/client/gui/components/AbstractSelectionList scrollBarX ()V

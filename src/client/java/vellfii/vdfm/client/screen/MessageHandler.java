@@ -1,8 +1,6 @@
 package vellfii.vdfm.client.screen;
 
 import net.fabricmc.fabric.api.util.EventResult;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
@@ -45,8 +43,8 @@ public class MessageHandler implements PacketListener, Ticker {
     }
 
     private EventResult hidingChat() {
-        if (Config.HANDLER.instance().hideMessages()) return EventResult.DENY;
-        else return EventResult.PASS;
+        boolean hideChat = Config.HANDLER.instance().hideMessages() && !Config.HANDLER.instance().disabled();
+        return hideChat ? EventResult.DENY : EventResult.PASS;
     }
 
     @Override

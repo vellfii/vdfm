@@ -1,9 +1,7 @@
 package vellfii.vdfm.client.config;
 
-import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.isxander.yacl3.api.*;
-import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
@@ -14,15 +12,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import vellfii.vdfm.VDFM;
 
-import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-
 public class Config {
+
+    @SerialEntry
+    boolean disable = false;
+    public boolean disabled() {
+        return disable;
+    }
+
     @SerialEntry
     boolean useMinButtons = false;
     public boolean useMinButtons() {
@@ -31,7 +28,9 @@ public class Config {
 
     @SerialEntry
     boolean hideMessages = true;
-    public boolean hideMessages() {return hideMessages;}
+    public boolean hideMessages() {
+        return hideMessages;
+    }
 
     public Screen createScreen(Screen currentScreen) {
         return YetAnotherConfigLib.createBuilder()
@@ -40,6 +39,16 @@ public class Config {
                 .category(ConfigCategory.createBuilder()
                         .name(Component.translatable("vdfm.config.settings"))
                         .tooltip(Component.translatable("vdfm.config.settings.tooltip"))
+                        .group(OptionGroup.createBuilder()
+                                .name(Component.translatable("vdfm.config.general"))
+                                .description(OptionDescription.of(Component.translatable("vdfm.config.general.desc")))
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(Component.translatable("vdfm.config.disable"))
+                                        .description(OptionDescription.of(Component.translatable("vdfm.config.disable.desc")))
+                                        .binding(true, () -> this.disable, newVal -> disable = newVal)
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build())
+                                .build())
                         .group(OptionGroup.createBuilder()
                                 .name(Component.translatable("vdfm.config.style"))
                                 .description(OptionDescription.of(Component.translatable("vdfm.config.style.desc")))
@@ -64,7 +73,7 @@ public class Config {
     public static ConfigClassHandler<Config> HANDLER = ConfigClassHandler.<Config>createBuilder(Config.class)
             .id(Identifier.fromNamespaceAndPath(VDFM.MOD_ID, "config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("no_more_pads.json5"))
+                    .setPath(FabricLoader.getInstance().getConfigDir().resolve("vdfm_config.json5"))
                     .appendGsonBuilder(GsonBuilder::setPrettyPrinting)
                     .setJson5(true)
                     .build())
