@@ -1,9 +1,7 @@
-# vdfm
+# Velli's DiamondFire Messenger 
 
-## Setup
+## hi
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+Hi this is my awesome /msg parser for DiamondFire i might make it better in the future
 
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+feel free to like fork and make prs i'll probably look at them eventually or just ping me or message me at `vellfii.df`
