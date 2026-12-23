@@ -8,6 +8,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import vellfii.vdfm.client.VDFMClient;
+import vellfii.vdfm.client.config.Config;
 
 public class MessageSenderBox extends EditBox {
     public MessageSenderBox(Font font, Component narration) {
@@ -23,7 +24,7 @@ public class MessageSenderBox extends EditBox {
     public boolean keyPressed(KeyEvent event) {
         String msg = getValue().stripTrailing();
         if (event.key() == InputConstants.KEY_RETURN && !MessengerScreen.openPlayer.matches("") && !msg.matches("")) {
-            VDFMClient.sendCommand("msg " + MessengerScreen.openPlayer + " " + msg + "\u200C");
+            VDFMClient.sendCommand("msg " + MessengerScreen.openPlayer + " " + msg + (Config.HANDLER.instance().tagMessages() ? "\u200C" : ""));
             setValue("");
             return true;
         }

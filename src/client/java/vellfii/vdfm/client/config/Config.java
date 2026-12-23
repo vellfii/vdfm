@@ -32,6 +32,24 @@ public class Config {
         return hideMessages;
     }
 
+    @SerialEntry
+    boolean hideUnreads = false;
+    public boolean hideUnreads() {
+        return hideUnreads;
+    }
+
+    @SerialEntry
+    boolean hideNotifications = false;
+    public boolean hideNotifications() {
+        return hideNotifications;
+    }
+
+    @SerialEntry
+    boolean tagMessages = true;
+    public boolean tagMessages() {
+        return tagMessages;
+    }
+
     public Screen createScreen(Screen currentScreen) {
         return YetAnotherConfigLib.createBuilder()
                 .title(Component.translatable("vdfm.config.title"))
@@ -48,6 +66,12 @@ public class Config {
                                         .binding(true, () -> this.disable, newVal -> disable = newVal)
                                         .controller(TickBoxControllerBuilder::create)
                                         .build())
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(Component.translatable("vdfm.config.tagMsgs"))
+                                        .description(OptionDescription.of(Component.translatable("vdfm.config.tagMsgs.desc")))
+                                        .binding(true, () -> this.tagMessages, newVal -> tagMessages = newVal)
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build())
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(Component.translatable("vdfm.config.style"))
@@ -62,6 +86,18 @@ public class Config {
                                         .name(Component.translatable("vdfm.config.hideMessages"))
                                         .description(OptionDescription.of(Component.translatable("vdfm.config.hideMessages.desc")))
                                         .binding(true, () -> this.hideMessages, newVal -> hideMessages = newVal)
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build())
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(Component.translatable("vdfm.config.hideNotifs"))
+                                        .description(OptionDescription.of(Component.translatable("vdfm.config.hideNotifs.desc")))
+                                        .binding(true, () -> this.hideNotifications, newVal -> hideNotifications = newVal)
+                                        .controller(TickBoxControllerBuilder::create)
+                                        .build())
+                                .option(Option.<Boolean>createBuilder()
+                                        .name(Component.translatable("vdfm.config.hideUnreads"))
+                                        .description(OptionDescription.of(Component.translatable("vdfm.config.hideUnreads.desc")))
+                                        .binding(true, () -> this.hideUnreads, newVal -> hideUnreads = newVal)
                                         .controller(TickBoxControllerBuilder::create)
                                         .build())
                                 .build())

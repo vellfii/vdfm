@@ -14,6 +14,12 @@
   "vdfm.config.hideMessages.desc": "Whether to hide messages from chat.",
 
   "key.category.vdfm.vdfm": "VDFM Keybinds",
-  "key.vdfm.open_messenger": "Open Messenger"
+  "key.vdfm.open_messenger": "Open Messenger",
+  "vdfm.config.tagMsgs": "Tag Messages",
+  "vdfm.config.tagMsgs.desc": "Whether to tag messages sent by VDFM with a zero width character. This is so that other clients can read it and know you're using the mod.",
+  "vdfm.config.hideNotifs": "Hide Notifications",
+  "vdfm.config.hideNotifs.desc": "Whether to hide the popup notification showing what message you've recieved.",
+  "vdfm.config.hideUnreads": "Hide Unreads",
+  "vdfm.config.hideUnreads.desc": "Whether to hide the red dot signifying how many unread messages you have."
 
 }

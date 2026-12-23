@@ -44,22 +44,27 @@ public class MessagePopup {
         uX = lerp(uX, tUX, 15 * delta);
 
         Font font = Minecraft.getInstance().font;
-        graphics.fill(Math.round(uX), uY, Math.round(uX+uWidth), uY+uHeight, 0x66000000);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(VDFM.MOD_ID, "unread"), Math.round(uX+5), uY+5, 11, 11);
-        String total = String.valueOf(totalUnreads);
-        graphics.text(font, Component.literal(total), Math.round(uX+5)+5-(font.width(total)/2), uY+6, 0xFFFFFFFF);
 
-        graphics.fill(Math.round(x), y, Math.round(x+width), y+height, 0x66000000);
-        MutableComponent playerHead = Component.object(new PlayerSprite(ResolvableProfile.createUnresolved(lastNotifName), true));
-        Component playerName = playerHead.append(" " + lastNotifName + ":");
-
-        graphics.text(font, playerName, Math.round(x)+5, y+5, 0xFFFFFFFF);
-        height = font.lineHeight + 7;
-        for (FormattedCharSequence line : font.split(Component.literal(lastNotifMessage), 100)) {
-            graphics.text(font, line, Math.round(x)+5, y+height, 0xFFFFFFFF);
-            height += font.lineHeight + 2;
+        if (!Config.HANDLER.instance().hideUnreads()) {
+            graphics.fill(Math.round(uX), uY, Math.round(uX+uWidth), uY+uHeight, 0x66000000);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(VDFM.MOD_ID, "unread"), Math.round(uX+5), uY+5, 11, 11);
+            String total = String.valueOf(totalUnreads);
+            graphics.text(font, Component.literal(total), Math.round(uX+5)+5-(font.width(total)/2), uY+6, 0xFFFFFFFF);
         }
-        height += 3;
+
+        if (!Config.HANDLER.instance().hideNotifications()) {
+            graphics.fill(Math.round(x), y, Math.round(x+width), y+height, 0x66000000);
+            MutableComponent playerHead = Component.object(new PlayerSprite(ResolvableProfile.createUnresolved(lastNotifName), true));
+            Component playerName = playerHead.append(" " + lastNotifName + ":");
+
+            graphics.text(font, playerName, Math.round(x)+5, y+5, 0xFFFFFFFF);
+            height = font.lineHeight + 7;
+            for (FormattedCharSequence line : font.split(Component.literal(lastNotifMessage), 100)) {
+                graphics.text(font, line, Math.round(x)+5, y+height, 0xFFFFFFFF);
+                height += font.lineHeight + 2;
+            }
+            height += 3;
+        }
         lastRender = System.currentTimeMillis();
     }
 
