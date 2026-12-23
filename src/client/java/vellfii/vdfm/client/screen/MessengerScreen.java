@@ -3,6 +3,7 @@ package vellfii.vdfm.client.screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -158,6 +159,9 @@ public class MessengerScreen extends Screen {
         return entry;
     }
 
+    public static MessageSenderBox messageBox;
+    public static GuiEventListener setFocus;
+
     @Override
     protected void init() {
         instance = this;
@@ -171,9 +175,12 @@ public class MessengerScreen extends Screen {
         updatePlayerList();
         this.addRenderableWidget(players);
 
-        MessageSenderBox messageBox = new MessageSenderBox(minecraft.font,messages.getX(), messages.getHeight()+40, messages.getWidth(), 20, Component.literal("Message Box"));
+        messageBox = new MessageSenderBox(minecraft.font,messages.getX(), messages.getHeight()+40, messages.getWidth(), 20, Component.literal("Message Box"));
         this.addRenderableWidget(messageBox);
+        setInitialFocus(messageBox);
     }
+
+
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
@@ -187,5 +194,9 @@ public class MessengerScreen extends Screen {
         if (openPlayer.matches("")) header = Component.empty();
         Font font = Minecraft.getInstance().font;
         graphics.text(font, header, messages.getX(), messages.getY() - font.lineHeight - 5, 0xFFFFFFFF);
+        if (setFocus != null) {
+            setFocused(setFocus);
+            setFocus = null;
+        }
     }
 }

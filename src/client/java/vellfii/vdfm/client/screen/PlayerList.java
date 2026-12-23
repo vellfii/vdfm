@@ -86,6 +86,7 @@ public class PlayerList extends ObjectSelectionList<PlayerList.Entry> {
 
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+            MessengerScreen.setFocus = MessengerScreen.messageBox;
             String player = content.getString();
             MessageData data = MessageHandler.instance.data;
             if (InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)) {
