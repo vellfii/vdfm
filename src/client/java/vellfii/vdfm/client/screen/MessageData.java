@@ -10,9 +10,8 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MessageData {
@@ -22,7 +21,7 @@ public class MessageData {
     public HashMap<String, List<String>> messages = new HashMap<>();
     public List<String> playerOrder = new CopyOnWriteArrayList<>();
     public List<String> pinnedOrder = new CopyOnWriteArrayList<>();
-    public HashMap<String, Integer> hasUnreads = new HashMap<>();
+    public ConcurrentHashMap<String, Integer> hasUnreads = new ConcurrentHashMap<>();
 
     public void addMessage(String player, String msg, String sender) {
         String formattedMsg = System.currentTimeMillis() + "§" + sender + "§" + msg;
@@ -42,7 +41,6 @@ public class MessageData {
             if (MessengerScreen.openPlayer.matches(player)) Minecraft.getInstance().execute(() -> MessengerScreen.instance.addMessage(formattedMsg));
             Minecraft.getInstance().execute(MessengerScreen::updatePlayerList);
         }
-
     }
 
     public void loadMessages() {
@@ -52,14 +50,26 @@ public class MessageData {
                 this.messages = data.messages;
                 this.playerOrder = data.playerOrder;
                 this.pinnedOrder = data.pinnedOrder == null ? new CopyOnWriteArrayList<>() : data.pinnedOrder;
-                this.hasUnreads = data.hasUnreads == null ? new HashMap<>() : data.hasUnreads;
+                this.hasUnreads = data.hasUnreads == null ? new ConcurrentHashMap<>() : data.hasUnreads;
+                killUnseenUnreads();
             } catch (IOException e) {
                 e.printStackTrace();
             }
         } else saveMessages();
     }
 
+    public void killUnseenUnreads() {
+        Iterator<String> it = this.hasUnreads.keySet().iterator();
+        while (it.hasNext()) {
+            String item = it.next();
+            if (!this.playerOrder.contains(item)) {
+                this.hasUnreads.remove(item);
+            }
+        }
+    }
+
     public void saveMessages() {
+        killUnseenUnreads();
         try (Writer writer = Files.newBufferedWriter(DATA_PATH)) {
             GSON.toJson(this, writer);
         } catch (IOException e) {
