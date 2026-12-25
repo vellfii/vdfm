@@ -17,8 +17,8 @@ public class MessageHandler implements PacketListener, Ticker {
     public static MessageHandler instance = new MessageHandler();
     public MessageData data = new MessageData();
 
-    public static final Pattern INC_MSG = Pattern.compile("^\\[(.+?) → You] (.+)");
-    public static final Pattern OUT_MSG = Pattern.compile("^\\[You → (.+?)] (.+)");
+    public static final Pattern INC_MSG = Pattern.compile("^\\[(\\w{1,16}) → You] (.+)");
+    public static final Pattern OUT_MSG = Pattern.compile("^\\[You → (\\w{1,16})] (.+)");
 
     public MessageHandler() {
         data.loadMessages();
